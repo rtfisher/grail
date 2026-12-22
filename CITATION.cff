@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use GRAIL, please cite the software and the accompanying paper."
+type: software
+title: "GRAIL: Green's-function Resolvent for AI-accelerated Iteration Libraries"
+version: 0.1.0a0
+date-released: 2026-11-22
+license: Apache-2.0
+repository-code: "https://github.com/rtfisher/grail"
+authors:
+  - family-names: Fisher
+    given-names: "Robert T."
+    affiliation: "University of Massachusetts Dartmouth"
+    orcid: "https://orcid.org/0000-0001-8077-7255"
+  - family-names: Dongre
+    given-names: Akshay
+    affiliation: "University of Massachusetts Dartmouth; University of Rochester"
+    orcid: "https://orcid.org/0000-0002-1616-2245"
+references:
+  - type: data
+    title: "Numerical records for \"A Universal Born-Series Green's Function for Neural-Surrogate Error in Coupled-Iteration Simulations\""
+    authors:
+      - family-names: Fisher
+        given-names: "Robert T."
+      - family-names: Dongre
+        given-names: Akshay
+    year: 2026
+    version: "1.0"
+    doi: 10.5281/zenodo.25530343
+preferred-citation:
+  type: unpublished
+  title: "A Universal Born-Series Green's Function for Neural-Surrogate Error in Coupled-Iteration Simulations"
+  authors:
+    - family-names: Fisher
+      given-names: "Robert T."
+    - family-names: Dongre
+      given-names: Akshay
+  year: 2026

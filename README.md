@@ -20,6 +20,18 @@ integrations cover radiative transfer, electronic structure, a climate
 column. The radiative-transfer library also retains the three-level
 host used by the analytic checks and the five-level hybrid model.
 
+## Paper and data
+
+GRAIL accompanies the paper "A Universal Born-Series Green's Function for
+Neural-Surrogate Error in Coupled-Iteration Simulations" by R. T. Fisher and
+A. Dongre. The paper uses version 0.1.0a0 at commit `54c1a30`.
+
+The numerical records are archived at Zenodo,
+[doi:10.5281/zenodo.25530343](https://doi.org/10.5281/zenodo.25530343). They
+hold the figure data, trained weights, raw states, calibration draws, study
+scripts, and formal-verification records.
+[Checking the paper's results](#checking-the-papers-results) gives the commands.
+
 ## Installation
 
 Python 3.10 or newer is required. Install from this repository:
@@ -89,6 +101,30 @@ two-level checkpoint and its offline test data are included under
 On macOS, installations mixing different OpenMP runtimes can require a
 consistent conda environment. The test configuration supplies the existing
 OpenMP compatibility setting; use a single-runtime environment for production.
+
+## Checking the paper's results
+
+Download `grail_paper_records.zip` from
+[Zenodo](https://doi.org/10.5281/zenodo.25530343) and unpack it over a separate
+checkout of the commit used by the paper:
+
+```sh
+git clone https://github.com/rtfisher/grail.git grail-paper
+cd grail-paper
+git checkout 54c1a30
+python -m pip install -e '.[test,examples,scf]'
+unzip -o /path/to/grail_paper_records.zip
+shasum -a 256 -c MANIFEST.sha256
+python docs/journal_paper/results/2026-11-18/verify_records.py
+python docs/journal_paper/results/2026-11-18/climate/verify.py
+python docs/journal_paper/results/2026-12-21/verify.py --no-write
+python -B docs/journal_paper/results/2026-12-22/check.py --precision
+```
+
+The four checkers recompute the reported metrics from the stored arrays in a
+few minutes on a laptop. They do not retrain networks. The archive's
+`README.txt` describes its contents and the longer replays. On Linux,
+`sha256sum -c MANIFEST.sha256` is equivalent to the `shasum` command.
 
 ## Scope
 
